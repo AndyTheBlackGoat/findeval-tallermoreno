@@ -1,5 +1,7 @@
 <?php
 // Panel de citas y presupuestos del taller
+session_start();
+
 include_once __DIR__ . '/db.php';
 include_once __DIR__ . '/tarifas.php';
 
