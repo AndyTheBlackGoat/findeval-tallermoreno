@@ -18,15 +18,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         && $password !== ''
         && strlen($password) <= 1024) {
 
-        // MD5 temporal hasta migrar las contraseñas de MySQL.
-        $password = md5($password);
-
-        $stmt = mysqli_prepare($conn, "SELECT id, nombre, email FROM personal WHERE email = ? AND password = ?");
-        mysqli_stmt_bind_param($stmt, "ss", $email, $password);
+        $stmt = mysqli_prepare($conn, "SELECT id, nombre, email, password FROM personal WHERE email = ?");
+        mysqli_stmt_bind_param($stmt, "s", $email);
         mysqli_stmt_execute($stmt);
         $res = mysqli_stmt_get_result($stmt);
 
-        if ($fila = mysqli_fetch_assoc($res)) {
+        if (($fila = mysqli_fetch_assoc($res)) && password_verify($password, $fila['password'])) {
             if (!session_regenerate_id(true)) {
                 http_response_code(500);
                 exit('Error interno del servidor.');
