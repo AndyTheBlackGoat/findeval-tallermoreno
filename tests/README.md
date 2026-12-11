@@ -85,3 +85,77 @@ despliegan en el directorio web de Apache.
 
 Las pruebas se realizan exclusivamente en el entorno de laboratorio
 autorizado y no modifican los datos originales de la aplicacion.
+
+## Suite de pruebas con PHPUnit
+
+Se incorpora PHPUnit 9.6.17 como framework de testing
+para acreditar el requisito 11 de la evaluacion.
+
+### Instalacion en Ubuntu Server 24.04
+
+    sudo apt install -y --no-install-recommends phpunit
+
+PHPUnit se utiliza exclusivamente desde la consola.
+Los archivos de testing no se publican en Apache.
+
+### Pruebas unitarias
+
+Archivo: tests/Unit/TarifasTest.php
+
+    cd /opt/tallermoreno
+    phpunit --configuration phpunit.xml --testsuite Unit
+
+Cobertura funcional:
+- 5 casos de tarifas base.
+- 4 casos de calculo de precios.
+- 3 casos de descuentos por fidelidad.
+- 3 casos de redondeo y valores limite.
+
+Total: 15 pruebas unitarias.
+
+### Pruebas de integracion
+
+Archivo: tests/Integration/DatabaseTest.php
+
+    cd /opt/tallermoreno
+    sudo -u www-data phpunit --configuration phpunit.xml --testsuite Integration
+
+Cobertura funcional:
+- Conexion PHP con MySQL.
+- Identidad del usuario de base de datos.
+- Codificacion utf8mb4.
+- Consultas de personal, clientes y citas.
+- Verificacion del algoritmo Argon2id.
+- Integracion de citas y calculo de tarifas.
+
+Total: 11 pruebas de integracion.
+
+### Ejecucion completa de PHPUnit
+
+    cd /opt/tallermoreno
+    sudo -u www-data phpunit --configuration phpunit.xml --testdox
+
+Total previsto: 26 pruebas.
+
+### Pruebas complementarias HTTP y HTTPS
+
+    sudo bash tests/test_integracion_http.sh
+
+Total: 21 pruebas de infraestructura y control de acceso.
+
+### Limitaciones de la suite
+
+- Las pruebas de integracion dependen de los datos de
+  demostracion instalados en MySQL.
+- Las consultas de integracion son de solo lectura.
+- No se realizan pruebas de carga ni concurrencia.
+- No se mide el porcentaje de cobertura de codigo.
+- No se automatizan todas las interacciones del navegador.
+- La auditoria de seguridad se complementa con pruebas
+  manuales y evidencias independientes.
+- La adaptacion a PHPUnit no representa nuevos casos
+  funcionales respecto a las pruebas originales.
+
+Se conservan los scripts originales para facilitar la
+ejecucion independiente y las comprobaciones durante
+la defensa presencial.
