@@ -11,7 +11,12 @@ final class DatabaseTest extends TestCase
     public static function setUpBeforeClass(): void
     {
         require_once '/var/www/tallermoreno/db.php';
-        require_once '/var/www/tallermoreno/tarifas.php';
+        if (hash_file('sha256', __DIR__ . '/../../tarifas.php') !==
+            hash_file('sha256', '/var/www/tallermoreno/tarifas.php')) {
+            throw new RuntimeException('Las versiones de tarifas.php no coinciden.');
+        }
+
+        require_once __DIR__ . '/../../tarifas.php';
 
         self::$conexion = $conn;
     }
